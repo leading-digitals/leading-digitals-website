@@ -116,6 +116,8 @@
 .mini-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: 15px; }
 .mini-list b { color: var(--ink); font-weight: 600; }
 .addr { font-style: normal; font-size: var(--step-1); line-height: 1.6; }
+.map-embed { margin: 4px 0 6px; display: grid; gap: 10px; }
+.map-embed iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--rule); border-radius: 14px; background: #EEF1F4; }
 .enq { display: grid; gap: 18px; background: var(--bg); border-radius: 20px; padding: clamp(20px, 3vw, 36px); }
 .enq .row.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .enq label { display: grid; gap: 8px; font-size: 14.5px; font-weight: 500; color: var(--ink); }

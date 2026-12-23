@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { company, quoteHref } from "@/lib/site";
+import { company } from "@/lib/site";
 import { PageHero } from "@/components/PageParts";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { RevealObserver } from "@/components/Reveal";
+import { ContactPicker } from "@/components/contact/ContactPicker";
+import { LagosTime } from "@/components/contact/LagosTime";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,30 +11,92 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const mapQuery = encodeURIComponent("Golden Rays Estate, Olokonla Road, Ajah, Lagos");
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+
+function DoorArrow() {
+  return <span className="door-arrow" aria-hidden="true">→</span>;
+}
+
 export default function ContactPage() {
-  const phones = company.phones.filter((p) => p.verified);
-  const emails = company.emails.filter((e) => e.verified);
+  const phone = company.phones.find((p) => p.verified);
+  const email = company.emails.find((e) => e.verified);
+  const { street, locality, region, country } = company.address;
+
   return (
     <>
       <PageHero eyebrow="Contact" title="Let's talk." intro="Whether you have a project in mind or just a question, we would love to hear from you." />
-      <section className="section plain">
-        <div className="wrap split form-split">
-          <div className="split-head">
-            <p className="eyebrow">Find us</p>
-            <address className="addr">
-              {company.address.street},<br />{company.address.locality}, {company.address.region}, {company.address.country}
-            </address>
-            {phones.length + emails.length > 0 && (
-              <ul className="mini-list">
-                {phones.map((p) => <li key={p.tel}><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-                {emails.map((e) => <li key={e.address}><a href={`mailto:${e.address}`}>{e.address}</a></li>)}
-              </ul>
-            )}
-            <p className="muted">Planning a project? The <Link className="text-link" href={quoteHref}>quote form</Link> asks the questions that help us respond with next steps.</p>
+
+      {/* three ways in */}
+      <section className="section plain doors-section" aria-label="Ways to reach us">
+        <ul className="wrap doors">
+          {phone && (
+            <li data-reveal style={{ "--i": 0 } as React.CSSProperties}>
+              <a className="door tone-navy" href={`tel:${phone.tel}`}>
+                <span className="door-face dotmask">
+                  <span className="door-label">01 / Call</span>
+                  <span className="door-value">{phone.display}</span>
+                  <span className="door-foot">Speak to our team <DoorArrow /></span>
+                </span>
+              </a>
+            </li>
+          )}
+          {email && (
+            <li data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <a className="door tone-teal" href={`mailto:${email.address}`}>
+                <span className="door-face dotmask">
+                  <span className="door-label">02 / Email</span>
+                  <span className="door-value door-email">{email.address}</span>
+                  <span className="door-foot">Write to us <DoorArrow /></span>
+                </span>
+              </a>
+            </li>
+          )}
+          <li data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+            <a className="door tone-sun" href="#find-us">
+              <span className="door-face dotmask">
+                <span className="door-label">03 / Visit</span>
+                <span className="door-value">{locality}, {region}</span>
+                <span className="door-foot"><LagosTime /> <span className="door-foot-end">See the map <DoorArrow /></span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      {/* message, routed by topic */}
+      <section className="section plain picker-section">
+        <div className="wrap picker-wrap">
+          <div className="picker-head">
+            <p className="eyebrow">Send us a message</p>
+            <h2>Tell us what you need.</h2>
+            <p className="muted">Pick a topic and we will show you the right form.</p>
           </div>
-          <EnquiryForm kind="contact" />
+          <ContactPicker />
         </div>
       </section>
+
+      {/* where we are */}
+      <section className="section tinted find-us" id="find-us">
+        <div className="wrap find-grid">
+          <div className="find-copy">
+            <p className="eyebrow">Find us</p>
+            <h2>Our office</h2>
+            <address className="addr">{street},<br />{locality}, {region}, {country}</address>
+            <a className="btn btn-ink find-btn" href={directions} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure className="map-embed" data-reveal>
+            <iframe
+              title={`Map showing ${company.brand} at Golden Rays Estate, Olokonla Road, Ajah, Lagos`}
+              src={`https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <RevealObserver />
     </>
   );
 }

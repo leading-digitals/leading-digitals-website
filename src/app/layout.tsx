@@ -10,6 +10,7 @@ import "@/styles/hero.css";
 import "@/styles/sections.css";
 import "@/styles/pages.css";
 import "@/styles/work.css";
+import "@/styles/contact.css";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
