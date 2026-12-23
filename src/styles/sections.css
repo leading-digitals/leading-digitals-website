@@ -190,4 +190,11 @@
 .tags-inline { font: 400 12.5px var(--mono); color: var(--teal-ink); }
 .work-tile .pending { position: absolute; top: -10px; left: 20px; z-index: 1; font: 400 12px var(--mono); background: var(--cream); padding: 4px 10px; border-radius: 999px; }
 .work-more { margin-top: 28px; }
+/* Five projects: two wide tiles over three, on a six-column grid. */
+@media (min-width: 1021px) {
+  .work-grid:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .work-grid:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .work-grid:has(> li:nth-child(5):last-child) > li:nth-child(-n+2) { grid-column: span 3; }
+  .work-grid:has(> li:nth-child(5):last-child) > li:nth-child(-n+2) .wc-visual { aspect-ratio: 16 / 9; }
+}
 @media (max-width: 1020px) { .work-grid { grid-template-columns: minmax(0, 1fr); } .work-tile .wc-visual { aspect-ratio: 16 / 9; } }

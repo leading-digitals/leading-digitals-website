@@ -48,10 +48,36 @@ export type Project = {
 };
 
 /**
- * Approved to show on 23 Dec 2026 (Paul). Names and descriptions only: no client logos, screenshots,
- * figures or quotes until each client approves them. TNY for EDC is not listed (pending).
+ * Approved to show on 23 Dec 2026 (Paul). Names and descriptions only: no client logos, screenshots
+ * or quotes until each client approves them. LASHMA and TNY for EDC confirmed as Leading Digitals
+ * builds on 23 Dec 2026. The "more than 100 websites" figure for TNY comes from Samuel's document.
  */
 export const projects: Project[] = [
+  {
+    slug: "lashma",
+    name: "LASHMA",
+    line: "Quality, affordable healthcare for every Lagos resident.",
+    summary: "The website of the Lagos State Health Management Agency, which runs the ILERA EKO health insurance scheme. We built the website.",
+    what: "The Lagos State Health Management Agency (LASHMA), the agency responsible for health insurance in Lagos State through the ILERA EKO scheme.",
+    role: "We built the website.",
+    covers: "Website development: public information about the agency and the ILERA EKO scheme for Lagos residents.",
+    tags: ["Website", "Public sector", "Health"],
+    url: "https://lashma.com",
+    tone: "teal",
+    approved: true,
+  },
+  {
+    slug: "tny-edc",
+    name: "TNY for EDC",
+    line: "More than 100 websites, built for one programme.",
+    summary: "Websites built for EDC's Transforming Nigerian Youth (TNY) programme. We built more than 100 of them.",
+    what: "EDC's Transforming Nigerian Youth (TNY) programme.",
+    role: "We built more than 100 websites for the programme.",
+    covers: "Website development at volume, delivered to a consistent standard across the programme.",
+    tags: ["Websites", "Delivery at scale", "Programme"],
+    tone: "sun",
+    approved: true,
+  },
   {
     slug: "tempo",
     name: "Tempo",
