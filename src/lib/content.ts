@@ -135,11 +135,11 @@ export const processSteps = [
   { title: "Launch and grow", text: "We go live, then support and improve with you." },
 ];
 
-/** Document section 9. "Proven by real work" rewritten: the 100+ websites figure is not yet supported. */
+/** Document section 9. "Proven by real work" restored: the 100+ websites figure (TNY for EDC) was confirmed by Paul on 23 Dec 2026. */
 export const pillars = [
   { title: "Built around your problem", text: "We start by understanding your goals, then design the solution. No templates forced onto custom needs." },
   { title: "One team, end to end", text: "Software, infrastructure, brand and marketing planned together, so nothing gets lost between vendors." },
-  { title: "We build our own products", text: "We design, build and run our own platform, OrgaviaHR, so we know what it takes to ship software that lasts." },
+  { title: "Proven by real work", text: "More than 100 websites delivered for young entrepreneurs in EDC's TNY programme, and our own platform, OrgaviaHR, designed, built and run by our team." },
   { title: "Clear and reliable", text: "A named point of contact, regular updates, and honest timelines, whichever time zone you are in." },
 ];
 
