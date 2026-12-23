@@ -9,6 +9,7 @@ import "@/styles/header.css";
 import "@/styles/hero.css";
 import "@/styles/sections.css";
 import "@/styles/pages.css";
+import "@/styles/work.css";
 
 const orgJsonLd = {
   "@context": "https://schema.org",

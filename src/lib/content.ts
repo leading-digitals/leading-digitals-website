@@ -44,6 +44,10 @@ export type Project = {
   tags: string[];
   url?: string;
   image?: string;   // screenshot of the live site (public/work), captured 23 Dec 2026
+  mobile?: string;  // phone-size screenshot of the live site, captured 23 Dec 2026
+  facts: { value: string; label: string }[];      // true, checkable facts only: no invented results
+  details: { label: string; value: string }[];    // project page details panel
+  features?: { title: string; text: string; image?: string }[]; // what the live product does, as seen on the site
   tone: "navy" | "teal" | "sun";
   approved: boolean; // public only with the company's approval to name the client
 };
@@ -65,6 +69,9 @@ export const projects: Project[] = [
     tags: ["Website", "Public sector", "Health"],
     url: "https://lashma.com",
     image: "/work/lashma.jpg",
+    mobile: "/work/lashma-m.jpg",
+    facts: [{ value: "Website", label: "What we built" }, { value: "Public sector", label: "Lagos State health agency" }],
+    details: [{ label: "Client", value: "Lagos State Health Management Agency" }, { label: "Sector", value: "Public sector · Health" }, { label: "Our role", value: "Website development" }, { label: "Status", value: "Live" }],
     tone: "teal",
     approved: true,
   },
@@ -77,6 +84,8 @@ export const projects: Project[] = [
     role: "We built more than 100 websites for the young entrepreneurs in the programme.",
     covers: "A website for each entrepreneur's business, delivered at volume to a consistent standard across the programme.",
     tags: ["Websites", "Delivery at scale", "Programme"],
+    facts: [{ value: "100+", label: "Websites built" }, { value: "Young entrepreneurs", label: "Who they were for" }],
+    details: [{ label: "Client", value: "EDC · Transforming Nigerian Youth (TNY)" }, { label: "Who for", value: "Young entrepreneurs in the programme" }, { label: "Our role", value: "Website development at volume" }, { label: "Delivered", value: "More than 100 websites" }],
     tone: "sun",
     approved: true,
   },
@@ -91,6 +100,14 @@ export const projects: Project[] = [
     tags: ["Product design", "Web platform", "Bookings", "Ongoing maintenance"],
     url: "https://playtempo11.com",
     image: "/work/tempo.jpg",
+    mobile: "/work/tempo-m.jpg",
+    facts: [{ value: "Design + build", label: "Our role" }, { value: "Ongoing", label: "Improved and maintained by us" }],
+    details: [{ label: "Client", value: "Tempo" }, { label: "Location", value: "Lagos" }, { label: "Type", value: "Sports booking marketplace" }, { label: "Our role", value: "Product design, build, ongoing improvement and maintenance" }, { label: "Status", value: "Live" }],
+    features: [
+      { title: "Find a pitch", text: "Search by venue or area, filter by size, and sort by nearest, cheapest or top rated. Every listed pitch is visited and inspected.", image: "/work/tempo-pitches.jpg" },
+      { title: "Join a game", text: "Open games filtered by time, level, sport and part of Lagos, with a guaranteed-player count. Anyone can host their own.", image: "/work/tempo-games.jpg" },
+      { title: "Tournaments", text: "Team registration, places and progress for each competition. Private tournaments use an organiser's access code.", image: "/work/tempo-tournaments.jpg" },
+    ],
     tone: "navy",
     approved: true,
   },
@@ -105,6 +122,9 @@ export const projects: Project[] = [
     tags: ["Website", "Content management", "Search-ready"],
     url: "https://agrolocale.com",
     image: "/work/agrolocale.jpg",
+    mobile: "/work/agrolocale-m.jpg",
+    facts: [{ value: "Website + CMS", label: "What we built" }, { value: "Self-publishing", label: "Their team updates content" }],
+    details: [{ label: "Client", value: "Agrolocale" }, { label: "Sector", value: "Agro-realty" }, { label: "Our role", value: "Website development and content studio" }, { label: "Status", value: "Live" }],
     tone: "teal",
     approved: true,
   },
@@ -119,6 +139,9 @@ export const projects: Project[] = [
     tags: ["Branding", "E-commerce platform", "Website"],
     url: "https://www.inuoja.com",
     image: "/work/inuoja.jpg",
+    mobile: "/work/inuoja-m.jpg",
+    facts: [{ value: "Brand + store", label: "What we built" }, { value: "E-commerce", label: "Online marketplace" }],
+    details: [{ label: "Client", value: "Inuoja" }, { label: "Sector", value: "E-commerce" }, { label: "Our role", value: "Brand identity, e-commerce platform and website" }, { label: "Status", value: "Live" }],
     tone: "sun",
     approved: true,
   },

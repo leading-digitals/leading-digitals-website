@@ -2,7 +2,7 @@ import Link from "next/link";
 import { audiences, futureSectors, pillars, projects } from "@/lib/content";
 import { quoteHref } from "@/lib/site";
 import { Arrow } from "../Arrow";
-import { ProjectVisual } from "../ProjectVisual";
+import { WorkStack } from "../work/WorkStack";
 
 const showPending = process.env.NEXT_PUBLIC_SHOW_PENDING === "1";
 
@@ -13,25 +13,12 @@ export function Work() {
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <div className="section-head" data-reveal>
+        <div className="section-head work-head" data-reveal>
           <p className="eyebrow">Selected work</p>
           <h2 id="work-title">Work we are proud of</h2>
+          <p className="work-intro">Platforms, websites and brands we have designed, built and launched for our clients.</p>
         </div>
-        <ul className="work-grid">
-          {list.map((p) => (
-            <li key={p.slug} data-reveal>
-              <Link className="work-tile" href={`/work/${p.slug}`}>
-                {!p.approved && <span className="pending">Draft · awaiting approval</span>}
-                <ProjectVisual p={p} sizes="(max-width: 1020px) 100vw, 50vw" />
-                <span className="wt-copy">
-                  <h3>{p.name}</h3>
-                  <span className="wt-sum">{p.summary}</span>
-                  <span className="tags-inline">{p.tags.join(" · ")}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <WorkStack list={list} />
         <p className="work-more"><Link className="text-link" href="/work">See all work <span aria-hidden="true">→</span></Link></p>
       </div>
     </section>
