@@ -36,22 +36,60 @@ export const orgavia = {
 export type Project = {
   slug: string;
   name: string;
-  line: string;
-  summary: string;
+  line: string;     // short positioning line
+  summary: string;  // card text
+  what: string;     // what the product is
+  role: string;     // what Leading Digitals did (confirmed by the company)
+  covers: string;   // scope of the work
   tags: string[];
   url?: string;
-  approved: boolean; // public only once the client has given permission
+  tone: "navy" | "teal" | "sun";
+  approved: boolean; // public only with the company's approval to name the client
 };
 
+/**
+ * Approved to show on 23 Dec 2026 (Paul). Names and descriptions only: no client logos, screenshots,
+ * figures or quotes until each client approves them. TNY for EDC is not listed (pending).
+ */
 export const projects: Project[] = [
   {
     slug: "tempo",
     name: "Tempo",
     line: "Find a pitch. Book a pitch. Join a game.",
     summary: "A Lagos marketplace for finding and booking football pitches and joining pickup games. We designed and built the platform, and we continue to improve and maintain it.",
+    what: "A football pitch booking and pickup-game marketplace based in Lagos.",
+    role: "We designed and built the platform, and we continue to improve and maintain it.",
+    covers: "Pitch discovery and booking, pickup-game discovery and participation, player-facing experiences, and platform administration.",
     tags: ["Product design", "Web platform", "Bookings", "Ongoing maintenance"],
     url: "https://playtempo11.com",
-    approved: false, // CONFIRM: permission to name Tempo publicly (role confirmed 22 Dec 2026: designed, built, improves and maintains)
+    tone: "navy",
+    approved: true,
+  },
+  {
+    slug: "agrolocale",
+    name: "Agrolocale",
+    line: "Agricultural land, made easier to find and trust.",
+    summary: "An agro-realty platform that connects farmers and investors with agricultural land across Nigeria. We built its website, with a content studio its team uses to publish updates and insights.",
+    what: "An agro-realty business that helps people discover, verify and acquire agricultural land in Nigeria.",
+    role: "We built the website, with a content management studio so the Agrolocale team can publish and update content themselves.",
+    covers: "Website development, content management, blog and insights, and search-ready pages.",
+    tags: ["Website", "Content management", "Search-ready"],
+    url: "https://agrolocale.com",
+    tone: "teal",
+    approved: true,
+  },
+  {
+    slug: "inuoja",
+    name: "Inuoja",
+    line: "Your market, anytime, anywhere.",
+    summary: "An online marketplace. We created the brand and built the online store platform as one connected experience.",
+    what: "An online marketplace for buying everyday goods.",
+    role: "We created the brand and built the e-commerce platform and website.",
+    covers: "Brand identity, online store platform and website.",
+    tags: ["Branding", "E-commerce platform", "Website"],
+    url: "https://www.inuoja.com",
+    tone: "sun",
+    approved: true,
   },
 ];
 

@@ -174,3 +174,20 @@
   .aud-grid li, .aud-grid li + li { padding-left: 0; border-left: 0; padding-right: 0; }
   .aud-grid li + li { border-top: 1px solid var(--rule); }
 }
+
+/* ---------- work tiles (homepage) and project tones ---------- */
+.wc-visual.tone-teal { background: radial-gradient(120% 120% at 100% 100%, rgba(255,246,136,.35), transparent 55%), linear-gradient(135deg, #2E9A96, #155E5B); }
+.wc-visual.tone-sun { background: radial-gradient(120% 120% at 0% 0%, rgba(255,255,255,.35), transparent 50%), linear-gradient(135deg, #FFCC29, #E8A812); color: var(--ink); }
+.wc-visual.tone-sun .wc-line { color: rgba(11,35,64,.75); }
+.work-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.work-tile { position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 12px; text-decoration: none; color: var(--ink); transition: transform .35s var(--ease-out), box-shadow .35s; }
+.work-tile:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(11,35,64,.1); }
+.work-tile .wc-visual { aspect-ratio: 4 / 3; }
+.work-tile .wc-name { font-size: clamp(30px, 3vw, 44px); }
+.wt-copy { display: grid; gap: 10px; align-content: start; padding: 18px 10px 10px; }
+.wt-copy h3 { font-size: var(--step-2); }
+.wt-sum { color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.tags-inline { font: 400 12.5px var(--mono); color: var(--teal-ink); }
+.work-tile .pending { position: absolute; top: -10px; left: 20px; z-index: 1; font: 400 12px var(--mono); background: var(--cream); padding: 4px 10px; border-radius: 999px; }
+.work-more { margin-top: 28px; }
+@media (max-width: 1020px) { .work-grid { grid-template-columns: minmax(0, 1fr); } .work-tile .wc-visual { aspect-ratio: 16 / 9; } }

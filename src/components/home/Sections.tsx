@@ -16,23 +16,25 @@ export function Work() {
           <p className="eyebrow">Selected work</p>
           <h2 id="work-title">Work we are proud of</h2>
         </div>
-        <div className="work-list">
+        <ul className="work-grid">
           {list.map((p) => (
-            <article key={p.slug} className="work-card" data-reveal>
-              {!p.approved && <p className="pending">Draft · awaiting client permission</p>}
-              <div className="wc-visual" aria-hidden="true">
-                <span className="wc-name">{p.name}</span>
-                <span className="wc-line">{p.line}</span>
-              </div>
-              <div className="wc-copy">
-                <h3>{p.name}</h3>
-                <p>{p.summary}</p>
-                <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                <Link className="text-link" href={`/work/${p.slug}`}>View project <span aria-hidden="true">→</span></Link>
-              </div>
-            </article>
+            <li key={p.slug} data-reveal>
+              <Link className="work-tile" href={`/work/${p.slug}`}>
+                {!p.approved && <span className="pending">Draft · awaiting approval</span>}
+                <span className={"wc-visual tone-" + p.tone} aria-hidden="true">
+                  <span className="wc-name">{p.name}</span>
+                  <span className="wc-line">{p.line}</span>
+                </span>
+                <span className="wt-copy">
+                  <h3>{p.name}</h3>
+                  <span className="wt-sum">{p.summary}</span>
+                  <span className="tags-inline">{p.tags.join(" · ")}</span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className="work-more"><Link className="text-link" href="/work">See all work <span aria-hidden="true">→</span></Link></p>
       </div>
     </section>
   );

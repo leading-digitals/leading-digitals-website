@@ -20,8 +20,8 @@ export default function WorkPage() {
         <div className="wrap work-index">
           {list.map((p) => (
             <article key={p.slug} className="work-card">
-              {!p.approved && <p className="pending">Draft · awaiting client permission</p>}
-              <div className="wc-visual" aria-hidden="true"><span className="wc-name">{p.name}</span><span className="wc-line">{p.line}</span></div>
+              {!p.approved && <p className="pending">Draft · awaiting approval</p>}
+              <div className={"wc-visual tone-" + p.tone} aria-hidden="true"><span className="wc-name">{p.name}</span><span className="wc-line">{p.line}</span></div>
               <div className="wc-copy">
                 <h2>{p.name}</h2>
                 <p>{p.summary}</p>

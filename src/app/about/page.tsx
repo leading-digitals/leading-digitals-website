@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { company } from "@/lib/site";
 import { founders, values } from "@/lib/pages";
 import { CtaBand, PageHero } from "@/components/PageParts";
 
@@ -50,18 +49,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="section plain">
-        <div className="wrap split">
-          <div className="split-head"><p className="eyebrow">Company details</p><h2>Who we are, formally</h2></div>
-          <dl className="facts">
-            <div><dt>Registered name</dt><dd>{company.legalName}</dd></div>
-            <div><dt>Registration</dt><dd>{company.rcNumber}, Corporate Affairs Commission, Nigeria</dd></div>
-            <div><dt>Incorporated</dt><dd>13 April 2024</dd></div>
-            <div><dt>Address</dt><dd>{company.address.street}, {company.address.locality}, {company.address.region}, {company.address.country}</dd></div>
-          </dl>
         </div>
       </section>
 
