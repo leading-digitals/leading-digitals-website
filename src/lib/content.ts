@@ -50,7 +50,7 @@ export type Project = {
 /**
  * Approved to show on 23 Dec 2026 (Paul). Names and descriptions only: no client logos, screenshots
  * or quotes until each client approves them. LASHMA and TNY for EDC confirmed as Leading Digitals
- * builds on 23 Dec 2026. The "more than 100 websites" figure for TNY comes from Samuel's document.
+ * builds on 23 Dec 2026. The "more than 100 websites" figure for TNY was confirmed by Paul on 23 Dec 2026.
  */
 export const projects: Project[] = [
   {
@@ -70,10 +70,10 @@ export const projects: Project[] = [
     slug: "tny-edc",
     name: "TNY for EDC",
     line: "More than 100 websites, built for one programme.",
-    summary: "Websites built for EDC's Transforming Nigerian Youth (TNY) programme. We built more than 100 of them.",
-    what: "EDC's Transforming Nigerian Youth (TNY) programme.",
-    role: "We built more than 100 websites for the programme.",
-    covers: "Website development at volume, delivered to a consistent standard across the programme.",
+    summary: "We built more than 100 websites for young entrepreneurs in EDC's Transforming Nigerian Youth (TNY) programme, giving each of their businesses a presence online.",
+    what: "EDC's Transforming Nigerian Youth (TNY) programme, which supports young Nigerian entrepreneurs.",
+    role: "We built more than 100 websites for the young entrepreneurs in the programme.",
+    covers: "A website for each entrepreneur's business, delivered at volume to a consistent standard across the programme.",
     tags: ["Websites", "Delivery at scale", "Programme"],
     tone: "sun",
     approved: true,
