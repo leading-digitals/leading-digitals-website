@@ -2,6 +2,7 @@ import Link from "next/link";
 import { audiences, futureSectors, pillars, projects } from "@/lib/content";
 import { quoteHref } from "@/lib/site";
 import { Arrow } from "../Arrow";
+import { ProjectVisual } from "../ProjectVisual";
 
 const showPending = process.env.NEXT_PUBLIC_SHOW_PENDING === "1";
 
@@ -21,10 +22,7 @@ export function Work() {
             <li key={p.slug} data-reveal>
               <Link className="work-tile" href={`/work/${p.slug}`}>
                 {!p.approved && <span className="pending">Draft · awaiting approval</span>}
-                <span className={"wc-visual tone-" + p.tone} aria-hidden="true">
-                  <span className="wc-name">{p.name}</span>
-                  <span className="wc-line">{p.line}</span>
-                </span>
+                <ProjectVisual p={p} sizes="(max-width: 1020px) 100vw, 50vw" />
                 <span className="wt-copy">
                   <h3>{p.name}</h3>
                   <span className="wt-sum">{p.summary}</span>

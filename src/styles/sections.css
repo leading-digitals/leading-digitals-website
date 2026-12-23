@@ -190,6 +190,13 @@
 .tags-inline { font: 400 12.5px var(--mono); color: var(--teal-ink); }
 .work-tile .pending { position: absolute; top: -10px; left: 20px; z-index: 1; font: 400 12px var(--mono); background: var(--cream); padding: 4px 10px; border-radius: 999px; }
 .work-more { margin-top: 28px; }
+/* Live-site screenshot in a browser frame, peeking up from the bottom of the coloured panel. */
+.wc-visual.has-shot { display: grid; grid-template-rows: minmax(0, 1fr); align-content: stretch; padding: 7% 7% 0; overflow: hidden; }
+.shot { display: flex; flex-direction: column; min-height: 0; border-radius: 10px 10px 0 0; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(11,35,64,.32); }
+.shot-bar { flex: none; display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; background: #EEF1F4; border-bottom: 1px solid rgba(11,35,64,.08); }
+.shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(11,35,64,.2); }
+.shot-url { margin-left: 8px; font: 400 11px var(--mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot img { display: block; flex: 1; min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 /* Five projects: two wide tiles over three, on a six-column grid. */
 @media (min-width: 1021px) {
   .work-grid:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/lib/content";
 import { CtaBand, PageHero } from "@/components/PageParts";
+import { ProjectVisual } from "@/components/ProjectVisual";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -21,7 +22,7 @@ export default function WorkPage() {
           {list.map((p) => (
             <article key={p.slug} className="work-card">
               {!p.approved && <p className="pending">Draft · awaiting approval</p>}
-              <div className={"wc-visual tone-" + p.tone} aria-hidden="true"><span className="wc-name">{p.name}</span><span className="wc-line">{p.line}</span></div>
+              <ProjectVisual p={p} sizes="(max-width: 1020px) 100vw, 55vw" />
               <div className="wc-copy">
                 <h2>{p.name}</h2>
                 <p>{p.summary}</p>

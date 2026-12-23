@@ -43,13 +43,14 @@ export type Project = {
   covers: string;   // scope of the work
   tags: string[];
   url?: string;
+  image?: string;   // screenshot of the live site (public/work), captured 23 Dec 2026
   tone: "navy" | "teal" | "sun";
   approved: boolean; // public only with the company's approval to name the client
 };
 
 /**
  * Approved to show on 23 Dec 2026 (Paul). Names and descriptions only: no client logos, screenshots
- * or quotes until each client approves them. LASHMA and TNY for EDC confirmed as Leading Digitals
+ * or quotes until each client approves them. Live-site screenshots added 23 Dec 2026 at Paul's request. LASHMA and TNY for EDC confirmed as Leading Digitals
  * builds on 23 Dec 2026. The "more than 100 websites" figure for TNY was confirmed by Paul on 23 Dec 2026.
  */
 export const projects: Project[] = [
@@ -63,6 +64,7 @@ export const projects: Project[] = [
     covers: "Website development: public information about the agency and the ILERA EKO scheme for Lagos residents.",
     tags: ["Website", "Public sector", "Health"],
     url: "https://lashma.com",
+    image: "/work/lashma.jpg",
     tone: "teal",
     approved: true,
   },
@@ -88,6 +90,7 @@ export const projects: Project[] = [
     covers: "Pitch discovery and booking, pickup-game discovery and participation, player-facing experiences, and platform administration.",
     tags: ["Product design", "Web platform", "Bookings", "Ongoing maintenance"],
     url: "https://playtempo11.com",
+    image: "/work/tempo.jpg",
     tone: "navy",
     approved: true,
   },
@@ -101,6 +104,7 @@ export const projects: Project[] = [
     covers: "Website development, content management, blog and insights, and search-ready pages.",
     tags: ["Website", "Content management", "Search-ready"],
     url: "https://agrolocale.com",
+    image: "/work/agrolocale.jpg",
     tone: "teal",
     approved: true,
   },
@@ -114,6 +118,7 @@ export const projects: Project[] = [
     covers: "Brand identity, online store platform and website.",
     tags: ["Branding", "E-commerce platform", "Website"],
     url: "https://www.inuoja.com",
+    image: "/work/inuoja.jpg",
     tone: "sun",
     approved: true,
   },

@@ -148,3 +148,10 @@
   .steps li { grid-template-columns: 40px 1fr; }
   .module-map .ring { padding-left: 12px; }
 }
+
+/* Project page: large live-site screenshot under the hero. */
+.project-shot { position: relative; z-index: 1; padding-top: clamp(8px, 2vw, 24px); }
+.project-shot .wc-visual { display: grid; aspect-ratio: 16 / 8; border-radius: 22px; }
+.project-shot .wc-visual.has-shot { padding: 6% 8% 0; }
+.project-shot .shot-bar { height: 30px; }
+@media (max-width: 700px) { .project-shot .wc-visual { aspect-ratio: 4 / 3; } }

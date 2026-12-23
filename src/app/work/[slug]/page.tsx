@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/content";
 import { CtaBand, PageHero } from "@/components/PageParts";
+import { ProjectVisual } from "@/components/ProjectVisual";
 
 const showPending = process.env.NEXT_PUBLIC_SHOW_PENDING === "1";
 const visible = () => projects.filter((p) => p.approved || showPending);
@@ -29,6 +30,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <PageHero eyebrow={"Work · " + p.name} title={p.line} intro={p.summary}>
         {!p.approved && <p className="status-pill draft">Draft · awaiting approval</p>}
       </PageHero>
+      {p.image && (
+        <section className="project-shot">
+          <div className="wrap"><ProjectVisual p={p} sizes="(max-width: 1240px) 100vw, 1200px" alt={`The ${p.name} website homepage`} priority /></div>
+        </section>
+      )}
       <section className="section plain">
         <div className="wrap split">
           <div className="split-head">
