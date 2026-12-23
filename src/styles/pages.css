@@ -102,7 +102,7 @@
 .people p { color: var(--ink-2); font-size: 15px; }
 
 .work-index { display: grid; gap: 28px; }
-.work-index .work-card h2 { font-size: var(--step-3); }
+.work-index .work-card h3 { font: 500 var(--step-3)/1.05 var(--display); letter-spacing: -.035em; }
 .wc-visual.org { background: radial-gradient(120% 120% at 100% 0%, rgba(255,204,41,.35), transparent 55%), linear-gradient(135deg, var(--ink), #133A63); }
 
 /* ---------- legal prose ---------- */
