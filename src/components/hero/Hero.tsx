@@ -33,7 +33,6 @@ export function Hero({ runwayId }: { runwayId?: string }) {
     const scope = root.current!;
     const q = (s: string) => Array.from(scope.querySelectorAll<HTMLElement>(s));
     const scraps = q(".chip:not(.ok)"), oks = q(".chip.ok");
-    const intervals: number[] = [];
 
     if (reduce) {
       scraps.forEach((c) => (c.style.display = "none"));
@@ -76,19 +75,9 @@ export function Hero({ runwayId }: { runwayId?: string }) {
       replay.addEventListener("click", onReplay);
       const onClick = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest(".replay")) field.burst(e.clientX, e.clientY); };
       visual.current!.addEventListener("click", onClick);
-
-      // rotating "One team for"
-      const rot = q(".rot span");
-      gsap.set(rot, { yPercent: 110 }); gsap.set(rot[0], { yPercent: 0 });
-      let ri = 0;
-      intervals.push(window.setInterval(() => {
-        const cur = rot[ri]; ri = (ri + 1) % rot.length; const nxt = rot[ri];
-        gsap.to(cur, { yPercent: -110, duration: 0.6, ease: "power3.inOut" });
-        gsap.fromTo(nxt, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: "power3.inOut" });
-      }, 2600));
     }, scope);
 
-    return () => { intervals.forEach(clearInterval); ctx.revert(); field.destroy(); };
+    return () => { ctx.revert(); field.destroy(); };
   }, [runwayId]);
 
   return (
@@ -116,8 +105,8 @@ export function Hero({ runwayId }: { runwayId?: string }) {
       <div className="wrap lower">
         <div className="pill">
           <small>One team for</small>
-          <span className="rot">
-            {solutions.map((s) => <span key={s.slug} style={{ ["--c" as string]: s.colour }}>{s.short}</span>)}
+          <span className="rot" style={{ ["--n" as string]: solutions.length }}>
+            {solutions.map((s, i) => <span key={s.slug} style={{ ["--c" as string]: s.colour, ["--i" as string]: i }}>{s.short}</span>)}
           </span>
         </div>
         <p className="lede">
