@@ -1,0 +1,98 @@
+/* ==========================================================================
+   OrgaviaHR module grid: one grid, a status dot on every tile
+   ========================================================================== */
+
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.modgrid {
+  --mg-ink: var(--ink); --mg-soft: var(--ink-2); --mg-rule: var(--rule);
+  --mg-panel: var(--card); --mg-solid: #E3F3F2; --mg-dots: rgba(11,35,64,.10);
+  --mg-teal: #2FA9A4; --mg-sun: #E8B10F; --mg-outline: var(--ink-3);
+  display: grid; gap: 22px; color: var(--mg-ink);
+}
+.modgrid.on-dark {
+  --mg-ink: #fff; --mg-soft: rgba(255,255,255,.72); --mg-rule: rgba(255,255,255,.14);
+  --mg-panel: rgba(255,255,255,.04); --mg-solid: rgba(101,199,196,.16); --mg-dots: rgba(255,255,255,.12);
+  --mg-teal: var(--teal); --mg-sun: var(--sun); --mg-outline: rgba(255,255,255,.6);
+}
+
+/* status dots */
+.mg-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.st-available .mg-dot { background: var(--mg-teal); }
+.st-expanding .mg-dot { background: var(--mg-sun); }
+.st-roadmap .mg-dot { box-shadow: inset 0 0 0 1.5px var(--mg-outline); }
+
+/* legend + disclaimer */
+.mg-side { display: grid; gap: 16px; align-content: start; }
+.mg-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mg-legend li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.4; color: var(--mg-ink); }
+.mg-legend .mg-dot { transform: translateY(-1px); }
+.mg-legend b { font-weight: 600; }
+.mg-legend small { font-size: 13px; color: var(--mg-soft); }
+.mg-count { font: 400 12px var(--mono); color: var(--mg-soft); margin-left: 2px; }
+.dev-note { border-left: 2px solid var(--mg-sun); padding: 2px 0 2px 14px; font-size: 14px; line-height: 1.55; color: var(--mg-soft); }
+.dev-note p { margin: 0; }
+.dev-note-title { font: 400 12.5px var(--mono); letter-spacing: .02em; color: var(--mg-ink); margin-bottom: 4px !important; }
+
+/* tiles */
+.mg-tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-tile { min-width: 0; cursor: default; }
+.mg-face {
+  position: relative; display: grid; gap: 6px; height: 100%;
+  padding: 11px 14px; border-radius: 10px; font-size: 14px; line-height: 1.3;
+}
+.mg-name { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+.mg-face.dotmask { transition-delay: calc(var(--i) * 35ms), calc(.2s + var(--i) * 35ms); }
+
+/* available: solid, fully assembled */
+.st-available .mg-face { background: var(--mg-solid); }
+/* expanding: dots still assembling, with a slow sweep through them */
+.st-expanding .mg-face {
+  isolation: isolate;
+  background: color-mix(in srgb, var(--mg-sun) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mg-sun) 55%, transparent);
+}
+/* the dots sit behind the right side of the tile, fading out before the text, with a slow sweep through them */
+.st-expanding .mg-face::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--mg-sun) 45%, transparent) 45%, transparent 60%) 0 0 / 250% 100% no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--mg-sun) 70%, transparent) 1.2px, transparent 1.7px) 0 0 / 8px 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 85%); mask-image: linear-gradient(90deg, transparent 35%, #000 85%);
+  animation: mg-build 3.2s ease-in-out infinite;
+}
+@keyframes mg-build { 0% { background-position: 120% 0, 0 0; } 100% { background-position: -120% 0, 0 0; } }
+/* roadmap: only a dotted outline so far */
+.st-roadmap .mg-face { background: transparent; outline: 1.5px dotted var(--mg-outline); outline-offset: -1.5px; color: var(--mg-soft); }
+
+/* detailed (OrgaviaHR page): fixed columns, descriptions and a status line on each tile */
+.modgrid.detailed { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.modgrid.detailed .mg-side { position: sticky; top: calc(var(--hdr) + 32px); }
+.modgrid.detailed .mg-legend { grid-template-columns: 1fr; }
+.modgrid.detailed .mg-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.modgrid.detailed .mg-face { padding: 16px 18px; border-radius: 14px; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 128px; }
+.modgrid.detailed .mg-name { font: 500 16.5px/1.25 var(--display); letter-spacing: -.01em; align-items: baseline; }
+.modgrid.detailed .mg-name .mg-dot { transform: translateY(-2px); }
+.mg-text { font-size: 14px; line-height: 1.5; color: var(--mg-soft); }
+.mg-status { font: 400 11.5px var(--mono); letter-spacing: .02em; color: var(--mg-soft); padding-top: 8px; border-top: 1px solid var(--mg-rule); align-self: end; }
+.st-roadmap .mg-name { color: var(--mg-ink); opacity: .82; }
+
+@media (max-width: 1020px) {
+  .modgrid.detailed { grid-template-columns: 1fr; }
+  .modgrid.detailed .mg-side { position: static; }
+  .modgrid.detailed .mg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .mg-legend, .modgrid.detailed .mg-legend { grid-template-columns: 1fr; gap: 10px; }
+  .modgrid.detailed .mg-tiles { grid-template-columns: 1fr; }
+  .modgrid.detailed .mg-face { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-expanding .mg-face::before { animation: none; }
+}
+
+/* compact (homepage): legend above the tiles, disclaimer directly below them */
+.modgrid:not(.detailed) .mg-side { display: contents; }
+.modgrid:not(.detailed) .mg-legend { order: 1; }
+.modgrid:not(.detailed) .mg-tiles { order: 2; }
+.modgrid:not(.detailed) .dev-note { order: 3; }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { orgavia } from "@/lib/content";
+import { ModuleGrid } from "@/components/ModuleGrid";
+import { RevealObserver } from "@/components/Reveal";
 import { PageHero } from "@/components/PageParts";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 
@@ -20,6 +21,14 @@ const described: { title: string; text: string }[] = [
   { title: "Internal communication", text: "Announcements and messages to staff from inside the platform." },
   { title: "Reports", text: "Reports drawn from the same records the rest of the platform uses." },
 ];
+
+/** Short notes for the module grid: the descriptions above, plus the product limits stated on this page. */
+const notes: Record<string, string> = {
+  ...Object.fromEntries(described.map((d) => [d.title, d.text])),
+  "Change history": "Changes are kept as ordinary system records.",
+  "Attendance (clock-in and clock-out)": "Time-based clock-in and clock-out.",
+  "Payroll calculation and CSV export": "Calculations and a CSV export for manual bank payments. It does not send payments directly.",
+};
 
 export default function OrgaviaPage() {
   return (
@@ -44,7 +53,7 @@ export default function OrgaviaPage() {
 
       <section className="section tinted">
         <div className="wrap">
-          <div className="section-head"><p className="eyebrow">In the current build</p><h2>What OrgaviaHR does today</h2></div>
+          <div className="section-head"><p className="eyebrow">Available capabilities</p><h2>What OrgaviaHR does today</h2></div>
           <ul className="feature-grid">
             {described.map((d) => <li key={d.title}><h3>{d.title}</h3><p>{d.text}</p></li>)}
           </ul>
@@ -52,20 +61,13 @@ export default function OrgaviaPage() {
       </section>
 
       <section className="section plain">
-        <div className="wrap split">
-          <div className="split-head">
+        <div className="wrap">
+          <div className="section-head">
             <p className="eyebrow">How it fits together</p>
             <h2>One record of your people, used everywhere</h2>
-            <p className="muted">Every module reads from and writes to the same organisation and employee records, so information is entered once.</p>
+            <p className="muted">Every module reads from and writes to the same organisation and employee records, so information is entered once. Here is where each one stands today.</p>
           </div>
-          <div className="module-map" aria-label="OrgaviaHR modules by status">
-            <div className="core">Organisation and employee records</div>
-            <div className="ring">
-              <div className="grp available"><h3><i aria-hidden="true" />In the current build</h3><ul>{orgavia.available.map((m) => <li key={m}>{m}</li>)}</ul></div>
-              <div className="grp developing"><h3><i aria-hidden="true" />In active development</h3><ul>{orgavia.developing.map((m) => <li key={m}>{m}</li>)}</ul></div>
-              <div className="grp planned"><h3><i aria-hidden="true" />Planned</h3><ul>{orgavia.planned.map((m) => <li key={m}>{m}</li>)}</ul></div>
-            </div>
-          </div>
+          <ModuleGrid detailed notes={notes} />
         </div>
       </section>
 
@@ -89,6 +91,7 @@ export default function OrgaviaPage() {
           <EnquiryForm kind="orgaviahr" />
         </div>
       </section>
+      <RevealObserver />
     </>
   );
 }

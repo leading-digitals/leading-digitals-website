@@ -11,6 +11,7 @@ import "@/styles/sections.css";
 import "@/styles/pages.css";
 import "@/styles/work.css";
 import "@/styles/contact.css";
+import "@/styles/modules.css";
 
 const orgJsonLd = {
   "@context": "https://schema.org",
