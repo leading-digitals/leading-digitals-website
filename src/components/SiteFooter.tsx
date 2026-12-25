@@ -12,9 +12,11 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="grid">
           <div className="brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-full.png" alt="Leading Digitals" width={1368} height={589} loading="lazy" />
-            <p>{company.footerLine}</p>
+            <Link href="/" className="ft-logo" aria-label="Leading Digitals home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/logo-full.png" alt="" width={1368} height={589} loading="lazy" />
+            </Link>
+            <p><span className="ft-tag">{company.tagline}</span><br />{company.origin}</p>
             <div className="cta"><Link className="btn btn-sun" href={quoteHref}>Request a Quote <Arrow /></Link></div>
           </div>
 
@@ -53,6 +55,7 @@ export function SiteFooter() {
           <ul>
             <li><Link href="/privacy">Privacy Policy</Link></li>
             <li><Link href="/terms">Terms and Conditions</Link></li>
+            {company.socials.map((x) => <li key={x.href}><a href={x.href} target="_blank" rel="noopener noreferrer me">{x.label}</a></li>)}
           </ul>
         </div>
       </div>

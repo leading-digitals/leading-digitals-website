@@ -10,7 +10,9 @@ export const company = {
   rcNumber: "RC 7441624",
   incorporated: "2024-04-13",
   tagline: "Technology that moves you forward.",
-  footerLine: "Technology that moves you forward. Built in Lagos for the world.",
+  origin: "Built in Lagos for the world.",
+  // Official social profiles. Add a profile only once it is live and active (no empty links). Shown in the footer.
+  socials: [] as { label: string; href: string }[],
   url: "https://www.leadingdigitals.com",
   address: {
     street: "Road 2, Plot 8, Golden Rays Estate, Olokonla Road",
