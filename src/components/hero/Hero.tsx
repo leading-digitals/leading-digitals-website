@@ -106,11 +106,11 @@ export function Hero({ runwayId }: { runwayId?: string }) {
         <div className="pill">
           <small>One team for</small>
           <span className="rot" style={{ ["--n" as string]: solutions.length }}>
-            {solutions.map((s, i) => <span key={s.slug} style={{ ["--c" as string]: s.colour, ["--i" as string]: i }}>{s.short}</span>)}
+            {solutions.map((s, i) => <span key={s.slug} style={{ ["--c" as string]: s.colour, ["--i" as string]: i }}>{s.heroLabel}</span>)}
           </span>
         </div>
         <p className="lede">
-          Leading Digitals designs and builds custom software and tech solutions that replace manual processes, save your team time, and help you grow. Need a brand, website, or marketing too? One team handles it all.
+          Leading Digitals designs and builds custom software and technology solutions that simplify operations, replace manual processes, and help businesses grow.
         </p>
         <div className="ctas">
           <Link className="btn btn-ink" href={quoteHref}>Request a Quote <Arrow /></Link>

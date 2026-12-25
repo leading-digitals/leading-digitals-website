@@ -28,6 +28,17 @@ const notes: Record<string, string> = {
   "Change history": "Changes are kept as ordinary system records.",
   "Attendance (clock-in and clock-out)": "Time-based clock-in and clock-out.",
   "Payroll calculation and CSV export": "Calculations and a CSV export for manual bank payments. It does not send payments directly.",
+  // Supplied by Paul on 25 Dec 2026.
+  "Organisation setup": "Configure the organisation’s profile and initial settings in one place.",
+  "Engagement features": "Support employee participation and feedback through engagement activities.",
+  "Operations centre": "Bring everyday organisational tasks and operational workflows together in one workspace.",
+  "Service desk": "Manage employee support requests and track their progress through to resolution.",
+  "Asset management": "Keep track of organisational assets, their condition and who they are assigned to.",
+  Recruitment: "Will help teams manage job openings, applicants and hiring stages.",
+  "Performance management": "Will help managers track employee goals, reviews and performance feedback.",
+  "Learning and development": "Will help organisations coordinate training and track employee development.",
+  "Financial administration": "Will support the management of workforce-related financial records and processes.",
+  "AI assistant": "Planned to help users find information and complete routine administrative tasks.",
 };
 
 export default function OrgaviaPage() {

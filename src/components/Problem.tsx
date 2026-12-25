@@ -9,12 +9,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * The paragraph fills with colour as you scroll; the manual-work phrases get a teal strike as they fill.
  * At rest (no JS, reduced motion) it is fully readable.
  */
-const PARTS: { t: string; cut?: boolean }[] = [
-  { t: "Spreadsheets that never match.", cut: true },
-  { t: "Approvals lost in chat threads.", cut: true },
-  { t: "The same data typed in three places.", cut: true },
-  { t: "Every manual step costs your team time and gives mistakes a place to hide, and it gets worse as you grow." },
-  { t: "The right software removes those steps, so your people can focus on work that matters." },
+// Wording refined with Paul on 25 Dec 2026. Two paragraphs, each a list of phrases.
+const PARAS: { t: string; cut?: boolean }[][] = [
+  [
+    { t: "Spreadsheets that never match.", cut: true },
+    { t: "Approvals lost in chat threads.", cut: true },
+    { t: "The same data entered in three different places.", cut: true },
+    { t: "Every manual step costs your team time, creates room for mistakes, and makes growth harder to manage." },
+  ],
+  [
+    { t: "The right technology removes unnecessary steps, connects your processes, and gives your people more time to focus on work that matters." },
+  ],
 ];
 
 export function Problem() {
@@ -44,17 +49,21 @@ export function Problem() {
       <div className="wrap">
         <p className="eyebrow">The problem</p>
         <h2 id="problem-title">Growth stalls when your business runs on manual work.</h2>
-        <p className="fill">
-          {PARTS.map((p, pi) => (
-            <span key={pi} className={p.cut ? "phrase cutp" : "phrase"}>
-              {p.t.split(" ").map((w, wi) => (
-                <span key={wi} className="w" data-cut={p.cut ? "1" : undefined}>{w} </span>
+        <div className="fill">
+          {PARAS.map((parts, i) => (
+            <p key={i}>
+              {parts.map((p, pi) => (
+                <span key={pi} className={p.cut ? "phrase cutp" : "phrase"}>
+                  {p.t.split(" ").map((w, wi) => (
+                    <span key={wi} className="w" data-cut={p.cut ? "1" : undefined}>{w} </span>
+                  ))}
+                </span>
               ))}
-            </span>
+            </p>
           ))}
-        </p>
+        </div>
         <div className="bar" aria-hidden="true"><i /></div>
-        <p className="close">At Leading Digitals, one team plans, builds, and launches the software, the brand, and the growth to go with it.</p>
+        <p className="close">At Leading Digitals, one team brings together the technology, infrastructure, and creative expertise businesses need to move forward.</p>
       </div>
     </section>
   );

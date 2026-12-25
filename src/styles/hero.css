@@ -38,17 +38,17 @@
 .pill .rot span { grid-area: 1 / 1; white-space: nowrap; display: flex; align-items: center; gap: 9px; }
 .pill .rot span + span { transform: translateY(110%); }
 /* Rotating "One team for" line, in pure CSS so each word's position depends only on time and can never pile up.
-   Each word gets a 2.6s slot in a cycle of --n slots: slide in (0.6s), hold, slide out while the next slides in.
-   The keyframe percentages assume 5 words (one slot = 20% of the cycle, 0.6s = 4.6%); update them if the
+   Each service gets a 3.2s slot in a cycle of --n slots: slide in (0.6s), hold, slide out while the next slides in.
+   The keyframe percentages assume 5 words (one slot = 20% of the cycle, 0.6s = 3.75%); update them if the
    number of solutions changes. */
 @media (prefers-reduced-motion: no-preference) {
-  .pill .rot span { animation: rot-cycle calc(var(--n) * 2.6s) cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 2.6s + 1.4s) infinite both; }
+  .pill .rot span { animation: rot-cycle calc(var(--n) * 3.2s) cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 3.2s + 1.4s) infinite both; }
 }
 @keyframes rot-cycle {
   0%    { transform: translateY(110%); }
-  4.6%  { transform: translateY(0); }
+  3.75% { transform: translateY(0); }
   20%   { transform: translateY(0); }
-  24.6% { transform: translateY(-110%); }
+  23.75% { transform: translateY(-110%); }
   100%  { transform: translateY(-110%); }
 }
 .pill .rot span::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(11,35,64,.12); flex: none; }

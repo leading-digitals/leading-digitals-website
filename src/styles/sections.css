@@ -9,6 +9,8 @@
 .problem .wrap { display: grid; gap: 22px; }
 .problem h2 { font-size: var(--step-1); font-family: var(--body); font-weight: 500; letter-spacing: 0; color: var(--ink); max-width: 22rem; line-height: 1.45; }
 .problem .fill { font: 500 clamp(28px, 3.4vw, 52px)/1.18 var(--display); letter-spacing: -.03em; max-width: 15.5em; color: var(--ink); }
+.problem .fill p { margin: 0; }
+.problem .fill p + p { margin-top: .9em; font-size: .72em; line-height: 1.25; max-width: 21em; }
 .problem .phrase { display: inline; }
 .problem .w { position: relative; display: inline; }
 .problem .w[data-cut]::after { content: ""; position: absolute; left: 0; right: .25em; top: 55%; height: .06em; background: var(--teal); border-radius: 1em; transform-origin: left center; transform: scaleX(var(--s, 1)); }

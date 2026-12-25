@@ -35,7 +35,8 @@ export const company = {
 export type Solution = {
   slug: string;
   title: string;
-  short: string; // rotating hero line
+  short: string; // short name, e.g. "Explore custom software" links
+  heroLabel: string; // rotating "One team for" line in the hero (wording agreed with Paul, 25 Dec 2026)
   summary: string; // one line for menus and cards
   colour: string; // swatch colour token
 };
@@ -45,6 +46,7 @@ export const solutions: Solution[] = [
     slug: "custom-software-development",
     title: "Custom Software Development",
     short: "Custom software",
+    heroLabel: "Custom Software",
     summary: "Web applications, internal tools and integrations built around how your organisation works.",
     colour: "var(--teal)",
   },
@@ -52,6 +54,7 @@ export const solutions: Solution[] = [
     slug: "business-process-automation",
     title: "Business Process Automation",
     short: "Process automation",
+    heroLabel: "Business Process Automation",
     summary: "We map how tasks, approvals and information move, then automate the repetitive steps.",
     colour: "var(--sun)",
   },
@@ -59,6 +62,7 @@ export const solutions: Solution[] = [
     slug: "it-infrastructure-and-networking",
     title: "IT Infrastructure and Networking",
     short: "IT infrastructure",
+    heroLabel: "IT Infrastructure and Networking",
     summary: "Networks, devices and core systems set up so your team can work reliably.",
     colour: "var(--navy)",
   },
@@ -66,6 +70,7 @@ export const solutions: Solution[] = [
     slug: "cybersecurity-and-technical-support",
     title: "Cybersecurity and Technical Support",
     short: "Security and support",
+    heroLabel: "Cybersecurity and Technical Support",
     summary: "Practical security measures and dependable technical support for the systems you rely on.",
     colour: "var(--sky)",
   },
@@ -73,6 +78,7 @@ export const solutions: Solution[] = [
     slug: "digital-and-creative-solutions",
     title: "Digital and Creative Solutions",
     short: "Brand, web and media",
+    heroLabel: "Digital and Creative Solutions",
     summary: "Brand identity, websites, digital marketing and media that help people find and trust you.",
     colour: "var(--cream)",
   },
