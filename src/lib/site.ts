@@ -20,13 +20,13 @@ export const company = {
   },
   // Contact channels must be tested before they are published (brief section 12).
   phones: [
-    // Paul asked for this number and info@ to be shown on 23 Dec 2026.
+    // Paul asked for these to be shown: first number and info@ on 23 Dec 2026, second number and business@ on 25 Dec 2026.
     { display: "+234 703 025 8008", tel: "+2347030258008", verified: true },
-    { display: "0813 226 3740", tel: "+2348132263740", verified: false },
+    { display: "+234 813 226 3740", tel: "+2348132263740", verified: true },
   ],
   emails: [
     { address: "info@leadingdigitals.com", verified: true },
-    { address: "business@leadingdigitals.com", verified: false },
+    { address: "business@leadingdigitals.com", verified: true },
   ],
 } as const;
 

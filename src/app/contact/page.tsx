@@ -19,8 +19,8 @@ function DoorArrow() {
 }
 
 export default function ContactPage() {
-  const phone = company.phones.find((p) => p.verified);
-  const email = company.emails.find((e) => e.verified);
+  const phones = company.phones.filter((p) => p.verified);
+  const emails = company.emails.filter((e) => e.verified);
   const { street, locality, region, country } = company.address;
 
   return (
@@ -30,26 +30,30 @@ export default function ContactPage() {
       {/* three ways in */}
       <section className="section plain doors-section" aria-label="Ways to reach us">
         <ul className="wrap doors">
-          {phone && (
+          {phones.length > 0 && (
             <li data-reveal style={{ "--i": 0 } as React.CSSProperties}>
-              <a className="door tone-navy" href={`tel:${phone.tel}`}>
+              <div className="door tone-navy">
                 <span className="door-face dotmask">
                   <span className="door-label">01 / Call</span>
-                  <span className="door-value">{phone.display}</span>
-                  <span className="door-foot">Speak to our team <DoorArrow /></span>
+                  <span className={"door-values" + (phones.length > 1 ? " multi" : "")}>
+                    {phones.map((p) => <a key={p.tel} className="door-link" href={`tel:${p.tel}`}>{p.display}</a>)}
+                  </span>
+                  <span className="door-foot">Speak to our team</span>
                 </span>
-              </a>
+              </div>
             </li>
           )}
-          {email && (
+          {emails.length > 0 && (
             <li data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-              <a className="door tone-teal" href={`mailto:${email.address}`}>
+              <div className="door tone-teal">
                 <span className="door-face dotmask">
                   <span className="door-label">02 / Email</span>
-                  <span className="door-value door-email">{email.address}</span>
-                  <span className="door-foot">Write to us <DoorArrow /></span>
+                  <span className={"door-values door-email" + (emails.length > 1 ? " multi" : "")}>
+                    {emails.map((e) => <a key={e.address} className="door-link" href={`mailto:${e.address}`}>{e.address}</a>)}
+                  </span>
+                  <span className="door-foot">Write to us</span>
                 </span>
-              </a>
+              </div>
             </li>
           )}
           <li data-reveal style={{ "--i": 2 } as React.CSSProperties}>
