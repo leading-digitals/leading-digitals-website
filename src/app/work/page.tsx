@@ -33,7 +33,7 @@ export default function WorkPage() {
           <article className="work-card own" data-reveal>
             {/* Console screenshot supplied by Paul, 26 Dec 2026. Demo data (confirmed by Paul); organisation names in "Recently created" are pixelated. */}
             <figure className="wc-visual org has-shot">
-              <figcaption className="shot-note">Development build, shown with demo data</figcaption>
+              <figcaption className="shot-note">Development build</figcaption>
               <div className="shot">
                 <div className="shot-bar" aria-hidden="true"><i /><i /><i /><span className="shot-url">OrgaviaHR console</span></div>
                 <Image src="/work/orgaviahr-console.jpg" alt="The OrgaviaHR console in the current development build: organisation status, setup checks and module adoption" width={1890} height={859} sizes="(max-width: 900px) 92vw, 50vw" />
