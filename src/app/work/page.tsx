@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/content";
 import { CtaBand, PageHero } from "@/components/PageParts";
@@ -30,7 +31,14 @@ export default function WorkPage() {
             <h2 id="own-title">Our own product</h2>
           </div>
           <article className="work-card own" data-reveal>
-            <div className="wc-visual org" aria-hidden="true"><span className="wc-name">OrgaviaHR</span><span className="wc-line">Our own product · in development</span></div>
+            {/* Console screenshot supplied by Paul, 26 Dec 2026. Demo data (confirmed by Paul); organisation names in "Recently created" are pixelated. */}
+            <figure className="wc-visual org has-shot">
+              <figcaption className="shot-note">Development build, shown with demo data</figcaption>
+              <div className="shot">
+                <div className="shot-bar" aria-hidden="true"><i /><i /><i /><span className="shot-url">OrgaviaHR console</span></div>
+                <Image src="/work/orgaviahr-console.jpg" alt="The OrgaviaHR console in the current development build: organisation status, setup checks and module adoption" width={1890} height={859} sizes="(max-width: 900px) 92vw, 50vw" />
+              </div>
+            </figure>
             <div className="wc-copy">
               <h3>OrgaviaHR</h3>
               <p>Our workforce and organisational operations platform, designed, built and run by our team. It is in development and not yet commercially launched.</p>
