@@ -22,3 +22,6 @@ create index if not exists enquiries_kind_idx on public.enquiries (kind);
 
 -- Row Level Security on, with no policies: the anon and authenticated roles cannot read or write.
 alter table public.enquiries enable row level security;
+
+-- The website's server key needs explicit access when "Grant API access to new tables automatically" is off.
+grant select, insert, update, delete on public.enquiries to service_role;
